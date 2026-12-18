@@ -6,86 +6,139 @@
 <title>Balraj Singh - IT Support</title>
 <meta name="description" content="Balraj Singh - BCIS student at UFV graduating April 2027, looking for IT support work in the Fraser Valley.">
 <style>
-  :root { --ink:#1a1d21; --muted:#5a6270; --accent:#0f6b4f; --bg:#fafafa; --card:#ffffff; --line:#e4e7eb; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
-  .wrap { max-width:760px; margin:0 auto; padding:64px 24px 80px; }
-  header h1 { font-size:2.4rem; letter-spacing:-.02em; }
-  header .role { color:var(--accent); font-weight:600; font-size:1.1rem; margin-top:4px; }
-  header .where { color:var(--muted); margin-top:2px; }
-  .links { margin-top:20px; display:flex; gap:12px; flex-wrap:wrap; }
-  .links a { color:var(--ink); text-decoration:none; border:1px solid var(--line); background:var(--card); padding:8px 16px; border-radius:999px; font-size:.95rem; }
-  .links a:hover { border-color:var(--accent); color:var(--accent); }
-  section { margin-top:52px; }
-  h2 { font-size:1.25rem; margin-bottom:16px; padding-bottom:8px; border-bottom:2px solid var(--line); }
-  p { margin-bottom:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:16px; }
-  .card h3 { font-size:1.05rem; }
-  .card .meta { color:var(--muted); font-size:.9rem; margin:2px 0 10px; }
-  .card a { color:var(--accent); }
-  .skills { display:flex; flex-wrap:wrap; gap:8px; }
-  .skills span { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 14px; font-size:.9rem; }
-  footer { margin-top:64px; color:var(--muted); font-size:.9rem; }
+  :root{
+    --ink:#e8ecf1; --muted:#9aa7b8; --accent:#2dd4a7; --accent2:#38bdf8;
+    --bg:#0b1017; --card:rgba(255,255,255,.04); --line:rgba(255,255,255,.09);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(700px 420px at 15% -5%, rgba(45,212,167,.16), transparent 60%),
+      radial-gradient(700px 420px at 90% 0%, rgba(56,189,248,.14), transparent 60%),
+      radial-gradient(600px 500px at 50% 110%, rgba(45,212,167,.08), transparent 60%);}
+  .wrap{position:relative;z-index:1;max-width:820px;margin:0 auto;padding:88px 24px 90px}
+  .badge{display:inline-block;border:1px solid rgba(45,212,167,.4);color:var(--accent);
+    padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;letter-spacing:.02em;
+    background:rgba(45,212,167,.08)}
+  header h1{font-size:clamp(2.6rem,7vw,4rem);letter-spacing:-.03em;line-height:1.05;margin-top:22px}
+  header h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{color:var(--muted);font-size:1.15rem;margin-top:14px;max-width:560px}
+  .links{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+  .links a{color:var(--ink);text-decoration:none;border:1px solid var(--line);
+    background:var(--card);padding:10px 20px;border-radius:999px;font-size:.95rem;font-weight:500;
+    transition:border-color .2s,color .2s,transform .2s}
+  .links a:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .links a.primary{background:linear-gradient(92deg,var(--accent),var(--accent2));color:#06251c;border:none;font-weight:700}
+  .links a.primary:hover{color:#06251c;opacity:.92}
+  section{margin-top:72px}
+  h2{font-size:.95rem;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin-bottom:22px;
+    display:flex;align-items:center;gap:14px}
+  h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  p{margin-bottom:14px;color:#c9d3df}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;
+    transition:border-color .2s,transform .2s}
+  .card:hover{border-color:rgba(45,212,167,.45);transform:translateY(-3px)}
+  .card h3{font-size:1.05rem;margin-bottom:4px}
+  .card .meta{color:var(--accent2);font-size:.85rem;font-weight:600;margin-bottom:10px}
+  .card p{font-size:.95rem;margin-bottom:12px}
+  .card a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.95rem}
+  .card a:hover{text-decoration:underline}
+  .skills{display:flex;flex-wrap:wrap;gap:9px}
+  .skills span{background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 15px;font-size:.9rem;color:#c9d3df}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:36px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+  .stat b{display:block;font-size:1.7rem;letter-spacing:-.02em;
+    background:linear-gradient(92deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:.85rem}
+  footer{margin-top:80px;padding-top:26px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  footer a{color:var(--accent);text-decoration:none}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div class="glow"></div>
 <div class="wrap">
   <header>
-    <h1>Balraj Singh</h1>
-    <div class="role">IT Support - BCIS Student, Graduating April 2027</div>
-    <div class="where">Abbotsford, BC</div>
+    <span class="badge">Open to IT support roles - Fraser Valley</span>
+    <h1>Balraj <span class="grad">Singh</span></h1>
+    <p class="role">BCIS student at the University of the Fraser Valley, graduating April 2027. I fix problems, automate the boring parts, and stay calm while doing it.</p>
     <div class="links">
-      <a href="mailto:iraunaqca@gmail.com">iraunaqca@gmail.com</a>
+      <a class="primary" href="mailto:iraunaqca@gmail.com">Email me</a>
       <a href="https://github.com/Uch1hx">GitHub</a>
       <a href="https://www.linkedin.com/in/balraj-singh-464ab1262/">LinkedIn</a>
     </div>
+    <div class="stats">
+      <div class="stat"><b>Apr 2027</b><span>BCIS graduation</span></div>
+      <div class="stat"><b>~20</b><span>Python scripts shipped</span></div>
+      <div class="stat"><b>A / A-</b><span>Networking grades</span></div>
+      <div class="stat"><b>A+</b><span>CompTIA in progress</span></div>
+    </div>
   </header>
 
-  <section>
+  <section class="reveal">
     <h2>About</h2>
-    <p>I'm in my last year of the Bachelor of Computer Information Systems program at the University of the Fraser Valley, graduating in April 2027. I'm looking for my first IT support role in the Fraser Valley.</p>
-    <p>I build and fix my own PCs, networking is my strongest coursework, and I'm working toward CompTIA A+ while practicing Active Directory and Microsoft 365 in a home lab. The rest of my work history is bartending - most recently senior bartender in Abbotsford - which taught me the support skill that matters most: someone is frustrated, they can't explain what's wrong, and you stay calm, find the actual problem, and fix it without making them feel dumb.</p>
+    <p>I build and fix my own PCs, networking is my strongest coursework, and I'm practicing Active Directory and Microsoft 365 in a home lab while working toward CompTIA A+.</p>
+    <p>The rest of my work history is bartending - most recently senior bartender in Abbotsford. It taught me the support skill that matters most: someone is frustrated, they can't explain what's wrong, and you stay calm, find the actual problem, and fix it without making them feel dumb. My coworkers came to me first when something went wrong on shift.</p>
   </section>
 
-  <section>
+  <section class="reveal">
     <h2>Projects</h2>
-    <div class="card">
-      <h3>SACDA Archive Automation</h3>
-      <div class="meta">Python - PyQt5 - 2022-2023</div>
-      <p>At UFV's South Asian Studies Institute, digitizing material for the South Asian Canadian Digital Archive, every item needed the same steps done by hand. Nobody asked me to automate it - I taught myself Python and wrote around 20 scripts for batch TIFF conversion, compression, renaming, and master/original/access copies, plus a desktop app so the team could run them with buttons.</p>
-      <a href="https://github.com/Uch1hx/sacda-archive-automation">View on GitHub</a>
-    </div>
-    <div class="card">
-      <h3>Bar-Management Game</h3>
-      <div class="meta">Processing - COMP-360</div>
-      <p>A top-down bar-management game built solo for Computer Graphics. Scored 100/100.</p>
-    </div>
-    <div class="card">
-      <h3>Active Directory / Microsoft 365 Home Lab</h3>
-      <div class="meta">Windows Server - Entra ID - In progress</div>
-      <p>A two-VM lab with a domain controller (AD DS, DNS, DHCP, Group Policy) and a domain-joined Windows 11 client, built to practice the account and policy work help desks do every day.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>SACDA Archive Automation</h3>
+        <div class="meta">Python - PyQt5 - 2022-2023</div>
+        <p>Digitizing for the South Asian Canadian Digital Archive at UFV, every item needed the same steps done by hand. Nobody asked me to automate it - I taught myself Python and wrote around 20 scripts for batch conversion, compression, and renaming, plus a desktop app so the team could run them with buttons.</p>
+        <a href="https://github.com/Uch1hx/sacda-archive-automation">View on GitHub -&gt;</a>
+      </div>
+      <div class="card">
+        <h3>Bar-Management Game</h3>
+        <div class="meta">Processing - COMP-360</div>
+        <p>A top-down bar-management game built solo for Computer Graphics, from the world I knew best. Scored 100/100.</p>
+      </div>
+      <div class="card">
+        <h3>AD / Microsoft 365 Home Lab</h3>
+        <div class="meta">Windows Server - Entra ID - In progress</div>
+        <p>A two-VM lab: domain controller with AD DS, DNS, DHCP, and Group Policy, plus a domain-joined Windows 11 client. Built to practice the account and policy work help desks do every day.</p>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <h2>Skills</h2>
     <div class="skills">
       <span>Windows 11 support</span><span>Microsoft 365</span><span>Active Directory</span>
-      <span>Networking</span><span>Hardware troubleshooting</span><span>Python</span>
+      <span>Networking</span><span>Hardware troubleshooting</span><span>Python automation</span>
       <span>Customer service</span><span>Working toward CompTIA A+</span>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <h2>Education</h2>
     <div class="card">
       <h3>Bachelor of Computer Information Systems</h3>
       <div class="meta">University of the Fraser Valley - 2024-2027</div>
-      <p>Strongest areas: networking (CIS 192 A-, CIS 291 A), system administration (CIS 341 A-), and object-oriented programming (COMP 155 A-).</p>
+      <p>Strongest areas: networking (CIS 192 A-, CIS 291 A), system administration (CIS 341 A-), object-oriented programming (COMP 155 A-).</p>
     </div>
   </section>
 
-  <footer>Balraj Singh - Abbotsford, BC - iraunaqca@gmail.com</footer>
+  <footer>
+    <span>Balraj Singh - Abbotsford, BC</span>
+    <a href="mailto:iraunaqca@gmail.com">iraunaqca@gmail.com</a>
+  </footer>
 </div>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
