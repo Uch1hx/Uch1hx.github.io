@@ -306,17 +306,34 @@ class Bartender extends Staff {
     }
 
     // keyboard movement (screen up = towards the back bar = -z)
+    // poll the keys directly each frame instead of trusting keyPressed/keyReleased
+    // flags - a missed keyReleased (focus change, iframe) left him running into a wall
     let vx = 0, vz = 0;
-    if (keyLeft) vx -= 1;
-    if (keyRight) vx += 1;
-    if (keyUp) vz -= 1;
-    if (keyDown) vz += 1;
+    if (keyIsDown(LEFT_ARROW) || keyIsDown(65)) vx -= 1;    // left / A
+    if (keyIsDown(RIGHT_ARROW) || keyIsDown(68)) vx += 1;   // right / D
+    if (keyIsDown(UP_ARROW) || keyIsDown(87)) vz -= 1;      // up / W
+    if (keyIsDown(DOWN_ARROW) || keyIsDown(83)) vz += 1;    // down / S
+
+    // smooth velocity: ease in and out instead of instant full speed / dead stop
+    if (this.velX === undefined) { this.velX = 0; this.velZ = 0; }
+    let tx = 0, tz = 0;
+    if (vx !== 0 || vz !== 0) {
+      const len = sqrt(vx * vx + vz * vz);
+      tx = (vx / len) * this.speed;
+      tz = (vz / len) * this.speed;
+    }
+    const ease = min(1, dt * 10);
+    this.velX = lerp(this.velX, tx, ease);
+    this.velZ = lerp(this.velZ, tz, ease);
+    if (abs(this.velX) < 1) this.velX = 0;
+    if (abs(this.velZ) < 1) this.velZ = 0;
 
     if (vx !== 0 || vz !== 0) {
       this.targetStation = null;   // keyboard cancels the click-to-walk
       this.targetGuest = null;
-      const len = sqrt(vx * vx + vz * vz);
-      this.step((vx / len) * this.speed * dt, (vz / len) * this.speed * dt);
+      this.step(this.velX * dt, this.velZ * dt);
+    } else if (this.velX !== 0 || this.velZ !== 0) {
+      this.step(this.velX * dt, this.velZ * dt);   // glide to a stop
     } else if (this.targetStation != null) {
       if (this.walkToward(this.targetStation.standX(), this.targetStation.standZ(), dt)) {
         const s = this.targetStation;
